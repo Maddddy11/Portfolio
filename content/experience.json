@@ -18,14 +18,14 @@
     ],
     "images": [
       {
-        "src": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-qhzd9fpGubzEHYNm6ajSYoohYktHWR.png",
-        "alt": "Mayank Hete receiving a certificate at Symbiosis Institute of Technology with two faculty members",
-        "caption": "Certificate of Appreciation presentation · Symbiosis Institute of Technology, Pune"
+        "src": "/images/news/newdaysys-student-buddy.jpg",
+        "alt": "Mayank Hete with fellow participants at a NewDaySys-related programme event",
+        "caption": "SCIE × NewDaySys programme · Symbiosis, Pune"
       },
       {
-        "src": "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-sNPKxTVsqMx2Ikvu61ThOb3HjwbjFq.png",
-        "alt": "Mayank Hete with Japanese participants from the NewDaySys training program",
-        "caption": "NewDaySys program participants · Pune"
+        "src": "/images/achievements/newdaysys-certificate.jpg",
+        "alt": "Certificate of Appreciation recognizing Mayank Hete's contribution at Symbiosis Institute of Technology, Pune",
+        "caption": "Recognition for Student Buddy support · Symbiosis Institute of Technology, Pune"
       }
     ],
     "display_order": 0

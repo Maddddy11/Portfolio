@@ -23,14 +23,16 @@ const bebasNeue = Bebas_Neue({
   display: 'swap',
 })
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://mayankhete.dev'
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(siteUrl),
   title: {
     default: 'Mayank Hete — AI Governance & Security',
     template: '%s | Mayank Hete',
   },
   description:
-    'Computer Science student at Symbiosis Institute of Technology, Pune, focused on AI governance, data protection technology, and AI security. 5× peer-reviewed researcher.',
+    'Mayank Hete is a Computer Science and Engineering student at Symbiosis Institute of Technology, Pune. His work spans AI governance, privacy engineering, and cybersecurity, with five accepted research papers.',
   keywords: ['Mayank Hete', 'AI Governance', 'Data Protection', 'AI Security', 'EU AI Act', 'GDPR', 'DPDP Act', 'SIT Pune', 'LLM'],
   authors: [{ name: 'Mayank Hete', url: 'https://linkedin.com/in/mayankhete' }],
   creator: 'Mayank Hete',
@@ -40,13 +42,13 @@ export const metadata: Metadata = {
     url: '/',
     siteName: 'Mayank Hete',
     title: 'Mayank Hete — AI Governance & Security',
-    description: 'Computer Science student at SIT Pune focused on AI governance, data protection technology, and AI security.',
+    description: 'Mayank Hete studies Computer Science and Engineering at SIT Pune and works across AI governance, privacy engineering, AI security, and cybersecurity.',
     images: [{ url: '/og-default.png', width: 1200, height: 630, alt: 'Mayank Hete' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Mayank Hete — AI Governance & Security',
-    description: 'Computer Science student at SIT Pune focused on AI governance, data protection technology, and AI security.',
+    description: 'Mayank Hete studies Computer Science and Engineering at SIT Pune and works across AI governance, privacy engineering, AI security, and cybersecurity.',
     images: ['/og-default.png'],
   },
   robots: {
@@ -54,6 +56,26 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
+}
+
+const personStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${siteUrl}/#person`,
+  name: 'Mayank Hete',
+  url: `${siteUrl}/`,
+  description: 'Computer Science and Engineering student at Symbiosis Institute of Technology, Pune, focused on AI governance, privacy engineering, and security. Student Buddy for the SCIE × NewDaySys AI and Cybersecurity Programme for Japanese Professionals.',
+  jobTitle: 'Student Buddy — AI and Cybersecurity Programme',
+  affiliation: [
+    { '@type': 'Organization', name: 'Symbiosis Centre for International Education' },
+    { '@type': 'Organization', name: 'NewDaySys' },
+  ],
+  alumniOf: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Symbiosis Institute of Technology, Pune',
+  },
+  sameAs: ['https://linkedin.com/in/mayankhete', 'https://github.com/Rancidcake'],
+  knowsAbout: ['AI governance', 'AI security', 'privacy engineering', 'cybersecurity', 'secure coding', 'AI and cybersecurity education'],
 }
 
 import BootSequence from '@/components/ui/BootSequence'
@@ -65,6 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <body className={`${bebasNeue.variable} ${ibmPlexSans.variable} ${ibmPlexMono.variable} antialiased bg-paper text-void`}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personStructuredData) }} />
         <VisitorTracker />
         <BootSequence />
         <TerminalDrawer />

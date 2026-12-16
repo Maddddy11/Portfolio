@@ -2,20 +2,39 @@ import { getExperience } from '@/lib/content'
 import Image from 'next/image'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
-import Badge from '@/components/ui/Badge'
 import { formatDate } from '@/lib/utils'
 import { InlineEditButton } from '@/components/public/InlineEditButton'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Experience',
-  description: "Mayank Hete's experience in AI engineering, AI governance, and the NewDaySys responsible AI and cybersecurity training program.",
+  title: 'Experience & SCIE × NewDaySys Student Buddy',
+  description: 'Mayank Hete supported Japanese professionals as a Student Buddy in the SCIE × NewDaySys AI and Cybersecurity Programme, alongside his AI engineering experience and research.',
+  alternates: { canonical: '/experience/' },
+  openGraph: {
+    title: 'Mayank Hete — SCIE × NewDaySys Student Buddy',
+    description: 'Student Buddy for the AI and Cybersecurity Programme for Japanese Professionals at Symbiosis Centre for International Education and NewDaySys.',
+    url: '/experience/',
+    images: [{ url: '/images/news/newdaysys-student-buddy.jpg', alt: 'Mayank Hete at the SCIE and NewDaySys programme' }],
+  },
 }
 
 export const revalidate = 3600
 
 export default async function ExperiencePage() {
   const experience = await getExperience()
+  const featured = experience.find((entry) => entry.id === 'newdaysys-student-buddy-2026')
+  const timeline = experience.filter((entry) => entry.id !== featured?.id)
+
+  const distinctions = [
+    'Rank 1 of 200+ teams · PBL-2 Industry Conclave 2026',
+    'Top 10 · TrackShift',
+    'Top 5 · Microsoft Copilot Challenge',
+    'HackerRank Problem Solving · 5-star Gold',
+    'Cisco CCNA',
+    'Nutanix NCA-6',
+    'LangChain Academy',
+    'Five accepted research papers',
+  ]
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-24">
@@ -33,11 +52,76 @@ export default async function ExperiencePage() {
         </p>
       </div>
 
+      {featured && (
+        <section id="scie-newdaysys" aria-labelledby="newdaysys-title" className="mb-20 scroll-mt-24">
+          <div className="mb-6 flex flex-wrap items-center gap-3">
+            <p className="font-mono text-sm font-bold uppercase tracking-widest text-soviet">International programme · October 2026</p>
+            <span className="border-2 border-ink bg-gold px-2 py-1 font-mono text-xs font-bold uppercase text-ink">Student Buddy</span>
+          </div>
+          <div className="grid overflow-hidden border-4 border-ink bg-paper shadow-[8px_8px_0px_0px_#000000] lg:grid-cols-[1.15fr_0.85fr]">
+            <div className="grid grid-cols-1 items-start gap-3 bg-ink p-3 sm:grid-cols-12 sm:gap-3">
+              {featured.images?.slice(0, 2).map((image, index) => (
+                <figure
+                  key={image.src}
+                  className={`overflow-hidden border-2 border-paper bg-paper shadow-[4px_4px_0px_0px_#E52E2D] ${index === 0 ? 'sm:col-span-8' : 'sm:col-span-4 sm:mt-12'}`}
+                >
+                  <div className={`relative w-full ${index === 0 ? 'aspect-[4/3]' : 'aspect-[3/4]'}`}>
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      priority={index === 0}
+                      sizes={index === 0 ? '(max-width: 1024px) 100vw, 48vw' : '(max-width: 640px) 100vw, 20vw'}
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="border-t-2 border-ink px-3 py-3 font-mono text-[11px] font-bold uppercase leading-relaxed tracking-wide text-ink">
+                    {image.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <div className="flex flex-col p-6 md:p-8 lg:p-10">
+              <p className="mb-3 font-mono text-sm font-bold uppercase tracking-widest text-soviet">SCIE × NewDaySys</p>
+              <h2 id="newdaysys-title" className="mb-4 font-display text-4xl uppercase leading-none tracking-wide text-ink md:text-5xl">
+                Student Buddy · AI &amp; Cybersecurity Programme
+              </h2>
+              <div className="prose prose-lg mb-6 max-w-none font-sans font-semibold leading-relaxed text-ink prose-p:text-ink prose-strong:text-ink">
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{featured.description_md}</ReactMarkdown>
+              </div>
+              <p className="mb-6 font-sans text-base leading-relaxed text-ink">
+                The international programme connected Symbiosis Centre for International Education (SCIE) with NewDaySys, Japan, bringing professional learning in AI and cybersecurity to Pune.
+              </p>
+              <div className="mb-7 flex flex-wrap gap-2" aria-label="Programme topics">
+                {featured.tech.map((topic) => (
+                  <span key={topic} className="border border-ink px-2 py-1 font-mono text-xs font-bold uppercase text-ink">{topic}</span>
+                ))}
+              </div>
+              <div className="mb-8 flex flex-wrap gap-3">
+                <a href="/publications/" className="border-2 border-ink bg-ink px-4 py-2 font-mono text-sm font-bold uppercase text-paper underline-offset-4 hover:underline">Research papers</a>
+                <a href="/contact/" className="border-2 border-ink px-4 py-2 font-mono text-sm font-bold uppercase text-ink underline-offset-4 hover:bg-ink hover:text-paper">Contact Mayank</a>
+                <a href="https://linkedin.com/in/mayankhete" className="border-2 border-ink px-4 py-2 font-mono text-sm font-bold uppercase text-ink underline-offset-4 hover:bg-ink hover:text-paper">LinkedIn</a>
+                <a href="https://github.com/Rancidcake" className="border-2 border-ink px-4 py-2 font-mono text-sm font-bold uppercase text-ink underline-offset-4 hover:bg-ink hover:text-paper">GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10">
+            <h3 className="mb-4 font-display text-3xl uppercase tracking-wide text-ink">Selected distinctions</h3>
+            <ul className="flex list-none flex-wrap gap-2 p-0" aria-label="Awards, certifications, and research distinctions">
+              {distinctions.map((item) => (
+                <li key={item} className="border-2 border-ink bg-paper px-3 py-2 font-mono text-xs font-bold uppercase leading-relaxed text-ink shadow-[2px_2px_0px_0px_#000000]">{item}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       <div className="relative">
         <div className="absolute left-4 top-0 bottom-0 w-2 bg-ink" />
 
         <div className="space-y-16 pl-16">
-          {experience.map((exp) => (
+          {timeline.map((exp) => (
             <article key={exp.id} className="relative">
               <div className="absolute -left-[4.75rem] top-2 w-6 h-6 border-4 border-ink bg-soviet shadow-[4px_4px_0px_0px_#000000]" />
 
