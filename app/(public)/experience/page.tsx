@@ -59,19 +59,28 @@ export default async function ExperiencePage() {
             <span className="border-2 border-ink bg-gold px-2 py-1 font-mono text-xs font-bold uppercase text-ink">Student Buddy</span>
           </div>
           <div className="grid overflow-hidden border-4 border-ink bg-paper shadow-[8px_8px_0px_0px_#000000] lg:grid-cols-[1.15fr_0.85fr]">
-            <figure className="relative aspect-[16/9] w-full bg-ink">
-              <Image
-                src="/images/news/newdaysys-student-buddy.jpg"
-                alt="Mayank Hete with fellow participants at a NewDaySys-related programme event at Symbiosis, Pune"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover"
-              />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-ink/90 px-4 py-3 font-mono text-xs font-bold uppercase tracking-wide text-paper">
-                Symbiosis Centre for International Education × NewDaySys
-              </figcaption>
-            </figure>
+            <div className="grid grid-cols-1 items-start gap-3 bg-ink p-3 sm:grid-cols-12 sm:gap-3">
+              {featured.images?.slice(0, 2).map((image, index) => (
+                <figure
+                  key={image.src}
+                  className={`overflow-hidden border-2 border-paper bg-paper shadow-[4px_4px_0px_0px_#E52E2D] ${index === 0 ? 'sm:col-span-8' : 'sm:col-span-4 sm:mt-12'}`}
+                >
+                  <div className={`relative w-full ${index === 0 ? 'aspect-[4/3]' : 'aspect-[3/4]'}`}>
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      priority={index === 0}
+                      sizes={index === 0 ? '(max-width: 1024px) 100vw, 48vw' : '(max-width: 640px) 100vw, 20vw'}
+                      className="object-cover"
+                    />
+                  </div>
+                  <figcaption className="border-t-2 border-ink px-3 py-3 font-mono text-[11px] font-bold uppercase leading-relaxed tracking-wide text-ink">
+                    {image.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
             <div className="flex flex-col p-6 md:p-8 lg:p-10">
               <p className="mb-3 font-mono text-sm font-bold uppercase tracking-widest text-soviet">SCIE × NewDaySys</p>
               <h2 id="newdaysys-title" className="mb-4 font-display text-4xl uppercase leading-none tracking-wide text-ink md:text-5xl">
@@ -94,20 +103,6 @@ export default async function ExperiencePage() {
                 <a href="https://linkedin.com/in/mayankhete" className="border-2 border-ink px-4 py-2 font-mono text-sm font-bold uppercase text-ink underline-offset-4 hover:bg-ink hover:text-paper">LinkedIn</a>
                 <a href="https://github.com/Rancidcake" className="border-2 border-ink px-4 py-2 font-mono text-sm font-bold uppercase text-ink underline-offset-4 hover:bg-ink hover:text-paper">GitHub</a>
               </div>
-              <figure className="mt-auto grid grid-cols-[6rem_1fr] items-center gap-4 border-t-2 border-ink pt-5">
-                <div className="relative aspect-square overflow-hidden border-2 border-ink bg-ink">
-                  <Image
-                    src="/images/achievements/newdaysys-certificate.jpg"
-                    alt="Certificate of Appreciation recognizing Mayank Hete's contribution at Symbiosis Institute of Technology, Pune"
-                    fill
-                    sizes="96px"
-                    className="object-cover"
-                  />
-                </div>
-                <figcaption className="font-mono text-xs font-bold uppercase leading-relaxed text-ink">
-                  Recognition for Student Buddy support<br />Symbiosis Institute of Technology, Pune
-                </figcaption>
-              </figure>
             </div>
           </div>
 
