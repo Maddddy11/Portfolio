@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { InlineEditButton } from './InlineEditButton'
+import ResumeDownloadLink from './ResumeDownloadLink'
 
 const STATUS_LINES = [
   'SYSTEM: ONLINE',
@@ -27,7 +28,7 @@ const TICKER_ITEMS = [
 
 const STATS = [
   { value: 5,   suffix: '×', label: 'Published Papers' },
-  { value: 4,   suffix: '+', label: 'Projects' },
+  { value: 5,   suffix: '+', label: 'Projects' },
   { value: 8.0, suffix: '',  label: 'CGPA' },
   { value: 800, suffix: '+', label: 'Tenant Platform' },
 ]
@@ -182,6 +183,7 @@ export default function Hero() {
                     className="flex items-center justify-center border-2 sm:border-4 border-ink bg-paper text-ink font-mono text-xs sm:text-lg font-bold uppercase px-3 sm:px-6 py-2 sm:py-3 hover:bg-ink hover:text-paper transition-all">
                     GITHUB ↗
                   </a>
+                  <ResumeDownloadLink />
                 </div>
               </div>
             </div>

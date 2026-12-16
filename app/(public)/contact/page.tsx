@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import ResumeDownloadLink from '@/components/public/ResumeDownloadLink'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -36,6 +37,10 @@ export default function ContactPage() {
               OPEN TO RESEARCH INTERNSHIPS, AGENTIC AI ROLES, AND PQC COLLABORATIONS.
             </p>
 
+            <div className="mb-8">
+              <ResumeDownloadLink />
+            </div>
+
             <div className="space-y-6">
               {socials.map(({ label, value, href }) => (
                 <a
@@ -47,7 +52,7 @@ export default function ContactPage() {
                 >
                   <div>
                     <p className="font-mono text-xs text-soviet uppercase tracking-widest mb-1">{label}</p>
-                    <p className="font-display text-3xl text-ink uppercase">{value.replace('linkedin.com/in/', '').replace('github.com/', '')}</p>
+                    <p className="font-display text-2xl md:text-3xl text-ink uppercase break-all">{value.replace('linkedin.com/in/', '').replace('github.com/', '')}</p>
                   </div>
                   <span className="text-4xl group-hover:translate-x-2 transition-transform">→</span>
                 </a>

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import Hero from '@/components/public/Hero'
 import ProjectCard from '@/components/public/ProjectCard'
-import { getFeaturedProjects } from '@/lib/content'
+import { getProjects } from '@/lib/content'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export const revalidate = 3600
 
 export default async function HomePage() {
-  const projects = await getFeaturedProjects()
+  const projects = await getProjects()
 
   return (
     <>
@@ -24,7 +24,7 @@ export default async function HomePage() {
         <div className="max-w-7xl mx-auto px-4 relative z-10">
           <div className="flex items-center justify-between mb-12 border-b-8 border-paper pb-4">
             <h2 className="font-display text-4xl md:text-6xl uppercase text-paper tracking-widest">
-              Featured Projects
+              All Projects
             </h2>
             <Link href="/projects" className="font-mono text-xl text-paper font-bold hover:text-ink uppercase tracking-widest bg-soviet px-4 py-2 hover:bg-paper transition-colors">
               ALL PROJECTS →
