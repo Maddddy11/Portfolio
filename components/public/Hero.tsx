@@ -214,12 +214,6 @@ export default function Hero() {
                 </div>
               </div>
 
-              {/* Floating stat badge */}
-              <div className="absolute -left-12 top-1/3 border-4 border-ink bg-soviet px-6 py-4 shadow-[8px_8px_0px_0px_#000000] -rotate-6">
-                <p className="font-mono text-sm text-paper font-bold uppercase tracking-widest border-b-2 border-ink pb-1 mb-2">IEEE · SPRINGER</p>
-                <p className="font-display text-6xl text-ink leading-none">5×</p>
-                <p className="font-mono text-sm font-bold text-ink mt-1 uppercase">Papers</p>
-              </div>
             </div>
           </div>
 
