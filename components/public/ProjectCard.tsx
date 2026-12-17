@@ -27,7 +27,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           </div>
 
           <Link href={`/projects/${project.slug}`} className="block group/link">
-            <h3 className="font-display text-4xl uppercase tracking-wide text-ink group-hover/link:text-soviet transition-colors mb-2 leading-none">
+            <h3 className="font-display text-3xl uppercase tracking-wide text-ink group-hover/link:text-soviet transition-colors mb-2 leading-none sm:text-4xl">
               {project.title}
             </h3>
           </Link>

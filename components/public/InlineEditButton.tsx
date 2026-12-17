@@ -18,7 +18,7 @@ export function InlineEditButton({ section }: { section: string }) {
   return (
     <Link
       href="/admin/edit"
-      className="inline-flex items-center gap-2 px-3 py-1 text-xs font-mono text-amber hover:text-amber/80 hover:bg-amber/10 border border-amber/30 rounded transition-all"
+      className="inline-flex min-h-10 items-center gap-2 border-2 border-ink bg-paper px-3 py-2 text-xs font-mono font-bold uppercase tracking-wider text-ink shadow-[2px_2px_0px_0px_#E52E2D] transition-colors hover:bg-soviet hover:text-paper"
       title={`Edit ${section} content`}
     >
       <span>✎</span>

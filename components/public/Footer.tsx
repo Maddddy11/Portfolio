@@ -2,11 +2,11 @@ import Link from 'next/link'
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-paper mt-24 py-16 relative overflow-hidden">
+    <footer className="bg-ink text-paper mt-12 py-10 relative overflow-hidden sm:mt-24 sm:py-16">
       {/* Decorative stripe */}
       <div className="absolute top-0 left-0 right-0 h-4 bg-soviet" />
       
-      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-12 relative z-10">
         <div>
           <p className="font-display text-4xl text-paper mb-4 uppercase tracking-widest">MAYANK HETE</p>
           <div className="border-l-4 border-soviet pl-4 space-y-1">

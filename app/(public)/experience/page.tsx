@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { formatDate } from '@/lib/utils'
 import { InlineEditButton } from '@/components/public/InlineEditButton'
+import PageIntro from '@/components/public/PageIntro'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -37,26 +38,19 @@ export default async function ExperiencePage() {
   ]
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-24">
-      <div className="flex items-center gap-3 mb-6">
-        <p className="font-mono text-xl font-bold text-ink bg-paper inline-block px-3 py-1 uppercase tracking-widest border-4 border-ink shadow-[4px_4px_0px_0px_#000000]">// EXPERIENCE</p>
-        <InlineEditButton section="experience" />
-      </div>
-      
-      <div className="bg-ink p-8 border-4 border-paper shadow-[8px_8px_0px_0px_#000000] mb-16 relative z-10">
-        <h1 className="font-display text-5xl md:text-8xl uppercase tracking-tight text-paper mb-4 leading-none">
-          PROFESSIONAL <span className="text-soviet">EXPERIENCE</span>
-        </h1>
-        <p className="font-sans text-2xl font-bold text-paper max-w-2xl">
-          AI engineering, privacy research, and international AI training
-        </p>
-      </div>
+    <div className="page-shell">
+      <PageIntro
+        eyebrow="Experience"
+        title={<>Professional <span className="text-soviet">Experience</span></>}
+        description="AI engineering, privacy research, and international AI training"
+        action={<InlineEditButton section="experience" />}
+      />
 
       {featured && (
         <section id="scie-newdaysys" aria-labelledby="newdaysys-title" className="mb-20 scroll-mt-24">
           <div className="mb-6 flex flex-wrap items-center gap-3">
             <p className="font-mono text-sm font-bold uppercase tracking-widest text-soviet">International programme · October 2026</p>
-            <span className="border-2 border-ink bg-gold px-2 py-1 font-mono text-xs font-bold uppercase text-ink">Student Buddy</span>
+            <span className="border-2 border-ink bg-soviet px-2 py-1 font-mono text-xs font-bold uppercase text-paper">Student Buddy</span>
           </div>
           <div className="grid overflow-hidden border-4 border-ink bg-paper shadow-[8px_8px_0px_0px_#000000] lg:grid-cols-[1.15fr_0.85fr]">
             <div className="grid grid-cols-1 items-start gap-3 bg-ink p-3 sm:grid-cols-12 sm:gap-3">
@@ -118,18 +112,18 @@ export default async function ExperiencePage() {
       )}
 
       <div className="relative">
-        <div className="absolute left-4 top-0 bottom-0 w-2 bg-ink" />
+        <div className="absolute left-2 sm:left-4 top-0 bottom-0 w-1 sm:w-2 bg-ink" />
 
-        <div className="space-y-16 pl-16">
+        <div className="space-y-10 pl-8 sm:space-y-16 sm:pl-16">
           {timeline.map((exp) => (
             <article key={exp.id} className="relative">
-              <div className="absolute -left-[4.75rem] top-2 w-6 h-6 border-4 border-ink bg-soviet shadow-[4px_4px_0px_0px_#000000]" />
+              <div className="absolute -left-[2.25rem] top-2 size-5 border-4 border-ink bg-soviet shadow-[3px_3px_0px_0px_#000000] sm:-left-[4.75rem] sm:size-6 sm:shadow-[4px_4px_0px_0px_#000000]" />
 
-              <div className="border-4 border-ink p-8 bg-paper shadow-[8px_8px_0px_0px_#000000]">
+              <div className="border-4 border-ink p-4 bg-paper shadow-[6px_6px_0px_0px_#000000] sm:p-8 sm:shadow-[8px_8px_0px_0px_#000000]">
                 <div className="flex flex-wrap items-start justify-between gap-4 mb-6 border-b-4 border-ink pb-6">
                   <div>
-                    <h2 className="font-display text-5xl uppercase tracking-wide text-ink mb-2 leading-none">{exp.role}</h2>
-                    <p className="font-sans font-bold text-2xl text-ink uppercase tracking-tight">{exp.organization}</p>
+                    <h2 className="font-display text-3xl uppercase tracking-wide text-ink mb-2 leading-none sm:text-5xl">{exp.role}</h2>
+                    <p className="font-sans font-bold text-xl text-ink uppercase tracking-tight sm:text-2xl">{exp.organization}</p>
                     {exp.location && (
                       <p className="font-mono font-bold text-sm text-ink mt-2 border-2 border-ink inline-block px-2">{exp.location}</p>
                     )}

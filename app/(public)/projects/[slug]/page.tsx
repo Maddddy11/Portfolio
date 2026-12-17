@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm'
 import Badge from '@/components/ui/Badge'
 import Link from 'next/link'
 import type { Metadata } from 'next'
+import PageIntro from '@/components/public/PageIntro'
 
 interface Props { params: Promise<{ slug: string }> }
 
@@ -28,51 +29,45 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound()
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-16">
+    <div className="page-shell page-shell--reading">
       <Link href="/projects" className="font-mono text-xs text-ash hover:text-soviet mb-8 inline-block">
         ← BACK TO PROJECTS
       </Link>
 
-      <div className="border-b border-border pb-8 mb-10">
-        <div className="flex flex-wrap gap-2 mb-4">
-          {project.tags?.map((t: string) => <Badge key={t} variant="ghost">{t}</Badge>)}
-          {project.featured && <Badge variant="gold">FEATURED</Badge>}
-        </div>
-        <h1 className="font-sans text-4xl md:text-5xl uppercase tracking-tight text-paper mb-3">
-          {project.title}
-        </h1>
-        {project.tagline && (
-          <p className="font-mono text-base text-amber/80">{project.tagline}</p>
-        )}
-        <div className="flex flex-wrap gap-2 mt-4">
-          {project.tech_stack?.map((t: string) => (
-            <span key={t} className="font-mono text-xs text-amber/70 border border-amber/20 px-2 py-0.5">{t}</span>
-          ))}
-        </div>
+      <PageIntro eyebrow="Project file" title={project.title} description={project.tagline ?? undefined} />
 
-        <div className="flex gap-4 mt-6">
+      <div className="mb-8 flex flex-wrap gap-2">
+        {project.tags?.map((t: string) => <Badge key={t} variant="soviet">{t}</Badge>)}
+        {project.featured && <Badge variant="soviet">FEATURED</Badge>}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {project.tech_stack?.map((t: string) => (
+          <span key={t} className="border border-ink px-2 py-1 font-mono text-xs text-ink">{t}</span>
+        ))}
+      </div>
+
+      <div className="mb-10 flex flex-wrap gap-4">
           {project.repo_url && (
             <a href={project.repo_url} target="_blank" rel="noopener noreferrer"
-              className="font-mono text-sm text-soviet hover:text-glow uppercase tracking-widest">
+              className="font-mono text-sm text-soviet hover:underline uppercase tracking-widest">
               REPOSITORY ↗
             </a>
           )}
           {project.demo_url && (
             <a href={project.demo_url} target="_blank" rel="noopener noreferrer"
-              className="font-mono text-sm text-amber hover:brightness-110 uppercase tracking-widest">
+              className="font-mono text-sm text-soviet hover:underline uppercase tracking-widest">
               LIVE DEMO ↗
             </a>
           )}
         </div>
-      </div>
 
       <div className="prose prose-sm md:prose-base max-w-none
         prose-headings:font-sans prose-headings:uppercase prose-headings:tracking-wider prose-headings:text-ink prose-headings:font-bold
         prose-p:text-ink prose-p:text-lg prose-p:leading-relaxed
         prose-li:text-ink prose-li:text-lg
         prose-a:text-soviet prose-a:no-underline prose-a:font-bold hover:prose-a:underline
-        prose-code:text-soviet prose-code:bg-amber/10 prose-code:px-2 prose-code:py-1 prose-code:rounded prose-code:font-mono
-        prose-pre:bg-surface prose-pre:border-4 prose-pre:border-ink prose-pre:p-4
+        prose-code:text-soviet prose-code:bg-soviet/10 prose-code:px-2 prose-code:py-1 prose-code:font-mono
+        prose-pre:bg-ink prose-pre:border-4 prose-pre:border-ink prose-pre:p-4 prose-pre:text-paper
         prose-strong:text-ink prose-strong:font-bold
         prose-em:text-soviet">
         <ReactMarkdown remarkPlugins={[remarkGfm]}>

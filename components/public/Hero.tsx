@@ -115,7 +115,7 @@ export default function Hero() {
             <div className="lg:col-span-3">
               <div>
                 {/* Label */}
-                <div className="inline-flex items-center gap-3 mb-6 animate-fade-up animation-delay-100">
+                <div className="flex items-center justify-center gap-3 mb-6 animate-fade-up animation-delay-100 sm:justify-start">
                   <div className="bg-ink text-paper px-3 py-1 font-mono text-xs uppercase tracking-widest">
                     PORTFOLIO // {new Date().getFullYear()}
                   </div>
@@ -124,13 +124,13 @@ export default function Hero() {
 
                 {/* Name */}
                 <h1
-                  className="font-display text-[clamp(3rem,14vw,4.5rem)] sm:text-[4rem] md:text-[8rem] lg:text-[10rem] uppercase leading-[0.92] tracking-tight sm:tracking-tighter mb-4 sm:mb-8 animate-fade-up animation-delay-200"
+                  className="mx-auto text-center font-display text-[clamp(3rem,14vw,4.5rem)] sm:mx-0 sm:text-left sm:text-[4rem] md:text-[8rem] lg:text-[10rem] uppercase leading-[0.92] tracking-tight sm:tracking-tighter mb-4 sm:mb-8 animate-fade-up animation-delay-200"
                 >
                   <span className="block text-soviet drop-shadow-none sm:drop-shadow-[4px_4px_0px_#000000]">MAYANK</span>
                   <span className="block text-ink drop-shadow-none sm:drop-shadow-[4px_4px_0px_#E52E2D]">HETE</span>
                 </h1>
 
-                <div className="relative mb-6 w-40 border-4 border-ink shadow-[6px_6px_0px_0px_#E52E2D] sm:hidden">
+                <div className="relative mx-auto mb-6 w-40 border-4 border-ink shadow-[6px_6px_0px_0px_#E52E2D] sm:hidden">
                   <Image
                     src="/images/hero/mayank-profile.jpg"
                     alt="Mayank Hete"
@@ -142,7 +142,7 @@ export default function Hero() {
 
                 {/* Tagline */}
                 <div
-                  className="bg-ink border-4 border-soviet p-3 sm:p-4 shadow-[5px_5px_0px_0px_#E52E2D] sm:shadow-[8px_8px_0px_0px_#E52E2D] inline-block mb-6 sm:mb-8 animate-fade-up animation-delay-300"
+                  className="mx-auto block w-fit max-w-full bg-ink border-4 border-soviet p-3 text-center sm:mx-0 sm:p-4 sm:text-left shadow-[5px_5px_0px_0px_#E52E2D] sm:shadow-[8px_8px_0px_0px_#E52E2D] mb-6 sm:mb-8 animate-fade-up animation-delay-300"
                 >
                   <p className="font-sans text-base sm:text-xl text-paper font-bold max-w-md leading-relaxed">
                     AI GOVERNANCE · DATA PROTECTION · AI SECURITY.

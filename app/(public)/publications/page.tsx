@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Badge from '@/components/ui/Badge'
 import { formatDateLong } from '@/lib/utils'
 import { InlineEditButton } from '@/components/public/InlineEditButton'
+import PageIntro from '@/components/public/PageIntro'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -16,20 +17,13 @@ export default async function PublicationsPage() {
   const pubs = await getPublications()
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-32">
-      <div className="flex items-center gap-3 mb-6">
-        <p className="font-mono text-xl font-bold text-ink bg-paper inline-block px-3 py-1 uppercase tracking-widest border-4 border-ink shadow-[4px_4px_0px_0px_#000000]">// RESEARCH</p>
-        <InlineEditButton section="publications" />
-      </div>
-      
-      <div className="bg-ink p-8 border-4 border-paper shadow-[8px_8px_0px_0px_#000000] mb-16 relative z-10">
-        <h1 className="font-display text-5xl md:text-8xl uppercase tracking-tight text-paper mb-4 leading-none">
-          PUBLICATIONS
-        </h1>
-        <p className="font-sans text-2xl font-bold text-paper max-w-2xl">
-          5 papers · IEEE ICETCI · ICMEET · Springer LNNS SCI 2026
-        </p>
-      </div>
+    <div className="page-shell">
+      <PageIntro
+        eyebrow="Research"
+        title="Publications"
+        description="5 papers · IEEE ICETCI · ICMEET · Springer LNNS SCI 2026"
+        action={<InlineEditButton section="publications" />}
+      />
 
       {/* Conference photos */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
@@ -38,7 +32,7 @@ export default async function PublicationsPage() {
           { src: '/images/news/sci-2026-group.jpg',        alt: 'SCI 2026 team — conference banner' },
           { src: '/images/achievements/sci-2026-certificates.jpg', alt: 'SCI 2026 Certificates of Appreciation' },
         ].map(({ src, alt }) => (
-          <div key={src} className="relative h-64 overflow-hidden border-8 border-ink shadow-[8px_8px_0px_0px_#E52E2D] hover:shadow-none hover:translate-y-2 hover:translate-x-2 transition-all bg-paper">
+          <div key={src} className="relative h-48 overflow-hidden border-4 border-ink shadow-[5px_5px_0px_0px_#E52E2D] hover:shadow-none hover:translate-y-2 hover:translate-x-2 transition-all bg-paper sm:h-64 sm:border-8 sm:shadow-[8px_8px_0px_0px_#E52E2D]">
             <div className="halftone h-full">
               <Image src={src} alt={alt} fill className="object-cover grayscale contrast-125" />
             </div>
