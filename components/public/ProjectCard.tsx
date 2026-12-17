@@ -5,7 +5,7 @@ import type { Project } from '@/lib/schemas'
 export default function ProjectCard({ project }: { project: Project }) {
   return (
     <div className="h-full">
-      <div className="bg-paper border-4 border-ink p-6 h-full flex flex-col relative overflow-hidden group shadow-[8px_8px_0px_0px_#000000] hover:shadow-[12px_12px_0px_0px_#E52E2D] hover:-translate-y-1 hover:-translate-x-1 transition-all">
+      <div className="bg-paper border-4 border-ink p-4 sm:p-6 h-full flex flex-col relative overflow-hidden group shadow-[5px_5px_0px_0px_#000000] sm:shadow-[8px_8px_0px_0px_#000000] hover:shadow-[12px_12px_0px_0px_#E52E2D] hover:-translate-y-1 hover:-translate-x-1 transition-all">
         <div className="absolute top-0 left-0 right-0 h-2 bg-ink group-hover:bg-soviet transition-colors" />
 
         {/* Featured Badge */}
@@ -48,7 +48,7 @@ export default function ProjectCard({ project }: { project: Project }) {
         </div>
 
         {/* Links */}
-        <div className="flex items-center gap-4 pt-4 border-t-4 border-ink">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 pt-4 border-t-4 border-ink">
           <Link href={`/projects/${project.slug}`} className="font-display text-2xl text-soviet hover:text-ink transition-colors uppercase">
             DETAILS →
           </Link>

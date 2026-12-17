@@ -52,8 +52,10 @@ export default function Nav() {
           {/* Hamburger */}
           <button
             onClick={() => setOpen(!open)}
-            className="md:hidden flex flex-col gap-1.5 p-2 border-4 border-ink bg-paper"
-            aria-label="Toggle menu"
+            className="md:hidden flex size-12 flex-col items-center justify-center gap-1.5 border-4 border-ink bg-paper"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
           >
             <span className={cn('w-6 h-1 bg-ink transition-transform', open && 'rotate-45 translate-y-2.5')} />
             <span className={cn('w-6 h-1 bg-ink transition-opacity', open && 'opacity-0')} />
@@ -64,7 +66,7 @@ export default function Nav() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="fixed inset-0 z-40 bg-ink flex flex-col items-center justify-center gap-8 md:hidden">
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className="fixed inset-0 z-40 bg-ink flex flex-col items-center justify-center gap-3 px-6 pt-20 md:hidden">
           {links.map(({ href, label }) => {
             const active = href === '/' ? pathname === '/' : pathname.startsWith(href)
             return (
@@ -73,7 +75,7 @@ export default function Nav() {
                 href={href}
                 onClick={() => setOpen(false)}
                 className={cn(
-                  'font-display text-4xl sm:text-5xl uppercase tracking-widest',
+                  'flex min-h-14 w-full max-w-sm items-center justify-center border-2 px-4 font-display text-3xl sm:text-5xl uppercase tracking-widest',
                   active ? 'text-soviet border-b-4 sm:border-b-8 border-soviet' : 'text-paper hover:text-soviet transition-colors'
                 )}
               >
@@ -81,7 +83,7 @@ export default function Nav() {
               </Link>
             )
           })}
-        </div>
+        </nav>
       )}
     </>
   )

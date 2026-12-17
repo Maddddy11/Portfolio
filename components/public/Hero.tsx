@@ -96,7 +96,7 @@ export default function Hero() {
     : null
 
   return (
-    <section className="relative min-h-screen flex flex-col overflow-hidden bg-transparent pt-[88px]">
+    <section className="relative min-h-screen flex flex-col overflow-hidden bg-transparent pt-16 sm:pt-[88px]">
       {/* Top ticker */}
       <div className="border-b-8 border-ink bg-soviet overflow-hidden py-2 sm:py-3 shrink-0 relative z-10 group cursor-crosshair">
         <div className="ticker-track flex gap-4 sm:gap-10 font-mono text-xs sm:text-base text-paper uppercase tracking-widest font-bold group-hover:[animation-play-state:paused] transition-all duration-300">
@@ -109,7 +109,7 @@ export default function Hero() {
       {/* Main */}
       <div className="flex-1 flex items-center relative z-10">
         <div className="max-w-7xl mx-auto px-4 w-full py-8 md:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 sm:gap-12 lg:gap-16 items-start">
 
             {/* Left col — 3 of 5 */}
             <div className="lg:col-span-3">
@@ -124,7 +124,7 @@ export default function Hero() {
 
                 {/* Name */}
                 <h1
-                  className="font-display text-[2.5rem] sm:text-[4rem] md:text-[8rem] lg:text-[10rem] uppercase leading-[0.85] tracking-tighter mb-8 animate-fade-up animation-delay-200"
+                  className="font-display text-[clamp(3rem,15vw,5rem)] sm:text-[4rem] md:text-[8rem] lg:text-[10rem] uppercase leading-[0.86] tracking-tighter mb-6 sm:mb-8 animate-fade-up animation-delay-200"
                 >
                   <span className="block text-soviet drop-shadow-[4px_4px_0px_#000000]">MAYANK</span>
                   <span className="block text-ink drop-shadow-[4px_4px_0px_#E52E2D]">HETE</span>
@@ -132,9 +132,9 @@ export default function Hero() {
 
                 {/* Tagline */}
                 <div
-                  className="bg-ink border-4 border-soviet p-4 shadow-[8px_8px_0px_0px_#E52E2D] inline-block mb-8 animate-fade-up animation-delay-300"
+                  className="bg-ink border-4 border-soviet p-3 sm:p-4 shadow-[5px_5px_0px_0px_#E52E2D] sm:shadow-[8px_8px_0px_0px_#E52E2D] inline-block mb-6 sm:mb-8 animate-fade-up animation-delay-300"
                 >
-                  <p className="font-sans text-xl text-paper font-bold max-w-md">
+                  <p className="font-sans text-base sm:text-xl text-paper font-bold max-w-md leading-relaxed">
                     AI GOVERNANCE · DATA PROTECTION · AI SECURITY.
                   </p>
                 </div>
@@ -189,7 +189,7 @@ export default function Hero() {
             </div>
 
             {/* Right col — 2 of 5 */}
-            <div className="lg:col-span-2 hidden lg:block relative pt-14">
+            <div className="lg:col-span-2 relative w-full max-w-xs sm:max-w-sm lg:max-w-none mx-auto pt-2 lg:pt-14">
               {/* Photo */}
               <div className="relative overflow-hidden border-8 border-ink shadow-[16px_16px_0px_0px_#E52E2D] rotate-2 hover:rotate-0 transition-transform duration-300">
                 <div className="halftone relative bg-paper">
@@ -220,14 +220,14 @@ export default function Hero() {
           </div>
 
           {/* Stats row */}
-          <div ref={statsRef} className="grid grid-cols-2 md:grid-cols-4 gap-0 border-8 border-ink mt-24 bg-ink shadow-[16px_16px_0px_0px_#E52E2D]">
+          <div ref={statsRef} className="grid grid-cols-2 md:grid-cols-4 gap-0 border-4 sm:border-8 border-ink mt-12 sm:mt-24 bg-ink shadow-[7px_7px_0px_0px_#E52E2D] sm:shadow-[16px_16px_0px_0px_#E52E2D]">
             {STATS.map(({ value, suffix, label }) => (
-              <div key={label} className="bg-paper border-r-4 border-b-4 border-ink last:border-r-0 px-8 py-8 text-center hover:bg-soviet group transition-colors">
-                <p className="font-display text-6xl md:text-8xl text-ink group-hover:text-paper mb-2">
+              <div key={label} className="bg-paper border-r-2 sm:border-r-4 border-b-2 sm:border-b-4 border-ink px-3 py-4 sm:px-8 sm:py-8 text-center hover:bg-soviet group transition-colors">
+                <p className="font-display text-4xl sm:text-6xl md:text-8xl text-ink group-hover:text-paper mb-1 sm:mb-2">
                   {countersVisible ? <CountUp to={value} decimals={value % 1 !== 0 ? 2 : 0} /> : '0'}
                   {suffix}
                 </p>
-                <p className="font-sans font-bold text-lg text-ink group-hover:text-paper uppercase tracking-wider">{label}</p>
+                <p className="font-sans font-bold text-xs sm:text-lg text-ink group-hover:text-paper uppercase tracking-wide sm:tracking-wider leading-relaxed">{label}</p>
               </div>
             ))}
           </div>
