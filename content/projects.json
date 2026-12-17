@@ -129,5 +129,32 @@
     "image": null,
     "featured": true,
     "display_order": 4
+  },
+  {
+    "id": "mamori",
+    "slug": "mamori",
+    "title": "mamori",
+    "tagline": "Knowledge Transfer — Zero-dependency security scanning for Japanese industry risks",
+    "body_md": "*21 Nov 2026 · @Ceystler*\n\n## Overview\n\nmamori (守り, “protection”) is a Python command-line security scanner that catches leaked credentials, Japanese personal information, public AWS resources, and risky container builds before they are merged. It has no runtime dependencies and connects each finding to relevant Japanese guidance, potential reporting obligations, and a real-world incident. The framework mappings are references for review, not a claim of legal compliance.\n\n## What it checks\n\nThe scanner has 28 rules across four families: 7 secret checks, 5 Japanese PII checks, 11 Terraform checks, and 5 Dockerfile checks. Secrets and PII are scanned in text files; Docker and Terraform checks run only on recognized files or Terraform plan JSON. Findings include redacted evidence, severity, remediation, framework references, and incident context.\n\n- **Secrets:** Recognizes AWS, GitHub, Slack, LINE, and PEM credentials, plus suspicious hard-coded values. Placeholder and code-reference filters reduce false positives, and detected values are redacted before a finding is created.\n- **Japanese PII:** Validates My Number check digits and payment-card numbers with the official checksum algorithms; nearby context raises confidence and severity. Japanese mobile numbers and postal codes are masked.\n- **Terraform:** Checks planned AWS resources for public storage, permissive network rules, exposed or unencrypted databases, missing backups, overbroad IAM, absent CloudTrail, and unexpected regions.\n- **Dockerfiles:** Flags root or unspecified final-stage users, unpinned images, curl/wget piped to a shell, secret-like build variables, and remote ADD instructions without checksums.\n\n## Scan pipeline\n\nA scan walks the requested paths while pruning generated and dependency directories, honoring exclusions, and skipping known binaries, oversized files, and NUL-containing files. It routes each file to applicable rule families, removes findings on lines marked `mamori:ignore`, applies the selected industry profile, then sorts findings by severity and location. The CLI exit code makes the report usable as a CI gate: 0 passes, 1 indicates a finding at or above `--fail-on`, and 2 reports a usage error.\n\n## Profiles and reporting\n\nRules remain industry-agnostic; profiles add sector guidance and selectively raise severity. The four profiles are general, finance (FISC), healthcare (MHLW), and manufacturing (JAMA/JAPIA). Finance emphasizes card and My Number data, IAM, and audit trails; healthcare elevates remote-access and backup risks; manufacturing emphasizes credential and supply-chain risks.\n\nReports are available as text, JSON, Markdown, and SARIF 2.1.0. SARIF findings can appear in GitHub code scanning with rule metadata, severity, and source locations. The same CLI runs locally, as a pre-commit hook, a composite GitHub Action, or in a Docker image.\n\n## Delivery and security\n\nThe GitHub Actions pipeline runs Ruff and 44 pytest tests across Python 3.10, 3.12, and 3.13, Bandit, a self-scan, a negative demo-gate test, and a Docker build with Trivy scanning. The SARIF upload has narrowly scoped `security-events: write` permission; checkouts disable credential persistence. The container runs as a non-root user, and the action passes inputs through environment variables rather than interpolating them into shell scripts.\n\n## Trade-offs and next steps\n\nLine-based regular expressions can miss obfuscated or multi-line secrets. My Number checksums can accept some random 12-digit values, so numbers without contextual keywords are only medium severity. Terraform support currently consumes plan JSON rather than parsing HCL, and scans cover the working tree rather than Git history. Framework mappings are pointers for human review, not compliance certification. The roadmap prioritizes Git-history scanning, a baseline for legacy repositories, Kubernetes manifests, Azure/GCP, Japanese-language output, and data-driven rules.",
+    "tech_stack": [
+      "Python 3.10+",
+      "Standard Library",
+      "SARIF 2.1.0",
+      "Terraform",
+      "Docker",
+      "GitHub Actions",
+      "pytest"
+    ],
+    "tags": [
+      "Security",
+      "DevSecOps",
+      "Japan",
+      "Open Source"
+    ],
+    "repo_url": "https://github.com/Rancidcake/mamori",
+    "demo_url": "https://orbit-five-blue.vercel.app",
+    "image": null,
+    "featured": true,
+    "display_order": 5
   }
 ]

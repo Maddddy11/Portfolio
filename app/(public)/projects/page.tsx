@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Projects',
-  description: "Mayank Hete's projects — PIZDA, PQC-TLS, NyayaAI, Finveritas and more. AI governance, post-quantum cryptography, multi-agent legal intelligence.",
+  description: "Mayank Hete's projects — Mamori, Finveritas, PIZDA, PQC-TLS, NyayaAI and more. Security, AI governance, post-quantum cryptography, and multi-agent systems.",
 }
 
 export const revalidate = 3600
