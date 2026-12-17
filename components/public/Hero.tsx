@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { InlineEditButton } from './InlineEditButton'
+import ResumeDownloadLink from './ResumeDownloadLink'
 
 const STATUS_LINES = [
   'SYSTEM: ONLINE',
@@ -27,7 +28,7 @@ const TICKER_ITEMS = [
 
 const STATS = [
   { value: 5,   suffix: '×', label: 'Published Papers' },
-  { value: 4,   suffix: '+', label: 'Projects' },
+  { value: 5,   suffix: '+', label: 'Projects' },
   { value: 8.0, suffix: '',  label: 'CGPA' },
   { value: 800, suffix: '+', label: 'Tenant Platform' },
 ]
@@ -95,7 +96,7 @@ export default function Hero() {
     : null
 
   return (
-    <section className="relative min-h-screen flex flex-col overflow-hidden bg-transparent pt-[88px]">
+    <section className="relative min-h-screen flex flex-col overflow-hidden bg-transparent pt-16 sm:pt-[88px]">
       {/* Top ticker */}
       <div className="border-b-8 border-ink bg-soviet overflow-hidden py-2 sm:py-3 shrink-0 relative z-10 group cursor-crosshair">
         <div className="ticker-track flex gap-4 sm:gap-10 font-mono text-xs sm:text-base text-paper uppercase tracking-widest font-bold group-hover:[animation-play-state:paused] transition-all duration-300">
@@ -108,13 +109,13 @@ export default function Hero() {
       {/* Main */}
       <div className="flex-1 flex items-center relative z-10">
         <div className="max-w-7xl mx-auto px-4 w-full py-8 md:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 sm:gap-12 lg:gap-16 items-start">
 
             {/* Left col — 3 of 5 */}
             <div className="lg:col-span-3">
               <div>
                 {/* Label */}
-                <div className="inline-flex items-center gap-3 mb-6 animate-fade-up animation-delay-100">
+                <div className="flex items-center justify-center gap-3 mb-6 animate-fade-up animation-delay-100 sm:justify-start">
                   <div className="bg-ink text-paper px-3 py-1 font-mono text-xs uppercase tracking-widest">
                     PORTFOLIO // {new Date().getFullYear()}
                   </div>
@@ -123,17 +124,27 @@ export default function Hero() {
 
                 {/* Name */}
                 <h1
-                  className="font-display text-[2.5rem] sm:text-[4rem] md:text-[8rem] lg:text-[10rem] uppercase leading-[0.85] tracking-tighter mb-8 animate-fade-up animation-delay-200"
+                  className="mx-auto text-center font-display text-[clamp(3rem,14vw,4.5rem)] sm:mx-0 sm:text-left sm:text-[4rem] md:text-[8rem] lg:text-[10rem] uppercase leading-[0.92] tracking-tight sm:tracking-tighter mb-4 sm:mb-8 animate-fade-up animation-delay-200"
                 >
-                  <span className="block text-soviet drop-shadow-[4px_4px_0px_#000000]">MAYANK</span>
-                  <span className="block text-ink drop-shadow-[4px_4px_0px_#E52E2D]">HETE</span>
+                  <span className="block text-soviet drop-shadow-none sm:drop-shadow-[4px_4px_0px_#000000]">MAYANK</span>
+                  <span className="block text-ink drop-shadow-none sm:drop-shadow-[4px_4px_0px_#E52E2D]">HETE</span>
                 </h1>
+
+                <div className="relative mx-auto mb-6 w-40 border-4 border-ink shadow-[6px_6px_0px_0px_#E52E2D] sm:hidden">
+                  <Image
+                    src="/images/hero/mayank-profile.jpg"
+                    alt="Mayank Hete"
+                    width={520}
+                    height={650}
+                    className="photo-film aspect-[4/5] w-full object-cover object-top grayscale contrast-125"
+                  />
+                </div>
 
                 {/* Tagline */}
                 <div
-                  className="bg-ink border-4 border-soviet p-4 shadow-[8px_8px_0px_0px_#E52E2D] inline-block mb-8 animate-fade-up animation-delay-300"
+                  className="mx-auto block w-fit max-w-full bg-ink border-4 border-soviet p-3 text-center sm:mx-0 sm:p-4 sm:text-left shadow-[5px_5px_0px_0px_#E52E2D] sm:shadow-[8px_8px_0px_0px_#E52E2D] mb-6 sm:mb-8 animate-fade-up animation-delay-300"
                 >
-                  <p className="font-sans text-xl text-paper font-bold max-w-md">
+                  <p className="font-sans text-base sm:text-xl text-paper font-bold max-w-md leading-relaxed">
                     AI GOVERNANCE · DATA PROTECTION · AI SECURITY.
                   </p>
                 </div>
@@ -182,12 +193,13 @@ export default function Hero() {
                     className="flex items-center justify-center border-2 sm:border-4 border-ink bg-paper text-ink font-mono text-xs sm:text-lg font-bold uppercase px-3 sm:px-6 py-2 sm:py-3 hover:bg-ink hover:text-paper transition-all">
                     GITHUB ↗
                   </a>
+                  <ResumeDownloadLink />
                 </div>
               </div>
             </div>
 
             {/* Right col — 2 of 5 */}
-            <div className="lg:col-span-2 hidden lg:block relative pt-14">
+            <div className="hidden lg:col-span-2 lg:relative lg:block lg:w-full lg:max-w-none lg:pt-14">
               {/* Photo */}
               <div className="relative overflow-hidden border-8 border-ink shadow-[16px_16px_0px_0px_#E52E2D] rotate-2 hover:rotate-0 transition-transform duration-300">
                 <div className="halftone relative bg-paper">
@@ -218,14 +230,14 @@ export default function Hero() {
           </div>
 
           {/* Stats row */}
-          <div ref={statsRef} className="grid grid-cols-2 md:grid-cols-4 gap-0 border-8 border-ink mt-24 bg-ink shadow-[16px_16px_0px_0px_#E52E2D]">
+          <div ref={statsRef} className="grid grid-cols-2 md:grid-cols-4 gap-0 border-4 sm:border-8 border-ink mt-12 sm:mt-24 bg-ink shadow-[7px_7px_0px_0px_#E52E2D] sm:shadow-[16px_16px_0px_0px_#E52E2D]">
             {STATS.map(({ value, suffix, label }) => (
-              <div key={label} className="bg-paper border-r-4 border-b-4 border-ink last:border-r-0 px-8 py-8 text-center hover:bg-soviet group transition-colors">
-                <p className="font-display text-6xl md:text-8xl text-ink group-hover:text-paper mb-2">
+              <div key={label} className="bg-paper border-r-2 sm:border-r-4 border-b-2 sm:border-b-4 border-ink px-3 py-4 sm:px-8 sm:py-8 text-center hover:bg-soviet group transition-colors">
+                <p className="font-display text-4xl sm:text-6xl md:text-8xl text-ink group-hover:text-paper mb-1 sm:mb-2">
                   {countersVisible ? <CountUp to={value} decimals={value % 1 !== 0 ? 2 : 0} /> : '0'}
                   {suffix}
                 </p>
-                <p className="font-sans font-bold text-lg text-ink group-hover:text-paper uppercase tracking-wider">{label}</p>
+                <p className="font-sans font-bold text-xs sm:text-lg text-ink group-hover:text-paper uppercase tracking-wide sm:tracking-wider leading-relaxed">{label}</p>
               </div>
             ))}
           </div>

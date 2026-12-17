@@ -107,6 +107,30 @@
     "display_order": 3
   },
   {
+    "id": "privacyprobe",
+    "slug": "privacyprobe",
+    "title": "privacyprobe",
+    "tagline": "Open-Source LLM Evaluation Library",
+    "body_md": "## Overview\n\nAn open-source Python library that evaluates AI applications for privacy and reliability risks, with reports designed for CI pipelines.\n\n## Capabilities\n\n- Detects potential PII leakage across 24 data types\n- Checks for hallucinations, prompt injection, and schema errors\n- Produces reports that teams can use in continuous integration\n\n## Outcomes\n\n- Published as an open-source Python library\n- Covers 24 PII data types alongside hallucination, injection, and schema checks\n- Helps teams add repeatable LLM evaluations to CI pipelines",
+    "tech_stack": [
+      "Python",
+      "LLM Evaluation",
+      "Privacy Testing",
+      "CI/CD"
+    ],
+    "tags": [
+      "Open Source",
+      "LLM Evaluation",
+      "Privacy",
+      "Security"
+    ],
+    "repo_url": "https://github.com/Rancidcake/privacyprobe",
+    "demo_url": null,
+    "image": null,
+    "featured": true,
+    "display_order": 4
+  },
+  {
     "id": "mamori",
     "slug": "mamori",
     "title": "mamori",
@@ -131,6 +155,6 @@
     "demo_url": "https://orbit-five-blue.vercel.app",
     "image": null,
     "featured": true,
-    "display_order": 4
+    "display_order": 5
   }
 ]

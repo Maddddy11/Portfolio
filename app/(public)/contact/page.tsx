@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import ResumeDownloadLink from '@/components/public/ResumeDownloadLink'
+import PageIntro from '@/components/public/PageIntro'
 
 export const metadata: Metadata = {
   title: 'Contact',
@@ -14,27 +16,19 @@ const socials = [
 
 export default function ContactPage() {
   return (
-    <div className="max-w-7xl mx-auto px-4 py-32">
-      <div className="border-8 border-ink bg-paper shadow-[16px_16px_0px_0px_#000000] p-8 md:p-12 relative overflow-hidden">
-        {/* Header decoration */}
-        <div className="absolute top-0 right-0 w-32 h-32 opacity-10 pointer-events-none">
-          <div className="w-full h-full" style={{ background: 'repeating-linear-gradient(45deg, #E52E2D, #E52E2D 10px, transparent 10px, transparent 20px)' }} />
-        </div>
+    <div className="page-shell">
+      <PageIntro
+        eyebrow="Connect protocol"
+        title={<>Get in <span className="text-soviet">Touch</span></>}
+        description="Open to research internships, agentic AI roles, and post-quantum cryptography collaborations."
+      />
 
-        <p className="font-mono text-xl font-bold text-paper bg-soviet inline-block px-3 py-1 uppercase tracking-widest mb-8 border-4 border-ink shadow-[4px_4px_0px_0px_#000000]">
-          // CONNECT_PROTOCOL
-        </p>
-
-        <h1 className="font-display text-6xl md:text-[8rem] uppercase tracking-tighter text-ink mb-12 leading-[0.85]">
-          GET IN <br />
-          <span className="text-soviet drop-shadow-[4px_4px_0px_#000000]">TOUCH</span>
-        </h1>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
           <div>
-            <p className="font-mono text-2xl font-bold text-ink mb-8 border-l-8 border-soviet pl-4 max-w-md">
-              OPEN TO RESEARCH INTERNSHIPS, AGENTIC AI ROLES, AND PQC COLLABORATIONS.
-            </p>
+
+            <div className="mb-8">
+              <ResumeDownloadLink />
+            </div>
 
             <div className="space-y-6">
               {socials.map(({ label, value, href }) => (
@@ -43,11 +37,11 @@ export default function ContactPage() {
                   href={href}
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between border-4 border-ink bg-paper p-6 shadow-[8px_8px_0px_0px_#E52E2D] hover:shadow-none hover:translate-y-1 hover:translate-x-1 transition-all"
+                  className="group flex min-w-0 items-center justify-between gap-4 border-4 border-ink bg-paper p-4 shadow-[6px_6px_0px_0px_#E52E2D] hover:shadow-none hover:translate-y-1 hover:translate-x-1 transition-all sm:p-6 sm:shadow-[8px_8px_0px_0px_#E52E2D]"
                 >
                   <div>
                     <p className="font-mono text-xs text-soviet uppercase tracking-widest mb-1">{label}</p>
-                    <p className="font-display text-3xl text-ink uppercase">{value.replace('linkedin.com/in/', '').replace('github.com/', '')}</p>
+                    <p className="break-all font-display text-xl uppercase text-ink sm:text-2xl md:text-3xl">{value.replace('linkedin.com/in/', '').replace('github.com/', '')}</p>
                   </div>
                   <span className="text-4xl group-hover:translate-x-2 transition-transform">→</span>
                 </a>
@@ -55,14 +49,14 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="bg-ink p-8 border-4 border-paper shadow-[8px_8px_0px_0px_#E52E2D] text-paper">
+          <div className="bg-ink p-5 border-4 border-paper shadow-[6px_6px_0px_0px_#E52E2D] text-paper sm:p-8 sm:shadow-[8px_8px_0px_0px_#E52E2D]">
             <h2 className="font-display text-4xl uppercase tracking-widest mb-8 border-b-4 border-soviet pb-2">Send Message</h2>
             <p className="font-sans text-xl font-bold mb-8 leading-relaxed">
               FOR URGENT INQUIRIES OR FORMAL PROPOSALS, PLEASE USE THE SECURE DIRECT CHANNEL BELOW.
             </p>
             <a
               href="mailto:mayankrajeshhete@gmail.com?subject=Opportunity%20%7C%20Portfolio&body=Hi%20Mayank%2C%0A%0A"
-              className="block text-center bg-soviet text-paper border-4 border-paper font-display text-2xl uppercase tracking-widest px-8 py-6 hover:bg-paper hover:text-ink transition-all shadow-[8px_8px_0px_0px_#000000] hover:shadow-none"
+              className="block text-center bg-soviet text-paper border-4 border-paper font-display text-xl uppercase tracking-widest px-4 py-4 hover:bg-paper hover:text-ink transition-all shadow-[6px_6px_0px_0px_#000000] hover:shadow-none sm:px-8 sm:py-6 sm:text-2xl sm:shadow-[8px_8px_0px_0px_#000000]"
             >
               COMPOSE EMAIL ↗
             </a>
@@ -85,7 +79,6 @@ export default function ContactPage() {
             </div>
           </div>
         </div>
-      </div>
     </div>
   )
 }

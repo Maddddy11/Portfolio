@@ -16,19 +16,23 @@ export default async function AboutPage() {
   const [profile, achievements] = await Promise.all([getProfile(), getAchievements()])
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-32">
+    <div className="page-shell">
       {/* Header */}
       <div className="border-4 border-ink bg-paper shadow-[8px_8px_0px_0px_#000000] p-8 md:p-12 mb-16 relative">
         <p className="font-mono text-xl font-bold text-ink bg-paper inline-block px-3 py-1 uppercase tracking-widest mb-6 border-4 border-ink absolute -top-5 left-8 shadow-[4px_4px_0px_0px_#E52E2D]">// ABOUT</p>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start mt-4">
           <div className="lg:col-span-2">
-            <h1 className="font-display text-6xl md:text-8xl uppercase tracking-tight text-ink mb-2 leading-none">
+            <h1 className="mx-auto text-center font-display text-[clamp(3rem,14vw,5rem)] uppercase tracking-tight text-ink mb-2 leading-none lg:mx-0 lg:text-left md:text-8xl">
               MAYANK<br />
-              <span className="text-soviet drop-shadow-[4px_4px_0px_#000000]">HETE</span>
+              <span className="text-soviet drop-shadow-none sm:drop-shadow-[4px_4px_0px_#000000]">HETE</span>
             </h1>
-            <p className="font-mono text-2xl font-bold text-ink mb-8 border-l-8 border-soviet pl-4">
+            <p className="mx-auto mb-6 max-w-xl border-t-4 border-soviet pt-3 text-center font-mono text-lg font-bold text-ink sm:text-left sm:text-2xl sm:border-l-8 sm:border-t-0 sm:pl-4 sm:pt-0 lg:mx-0">
               {profile.tagline}
             </p>
+            <div className="relative mx-auto mb-8 max-w-xs overflow-hidden border-4 border-ink shadow-[7px_7px_0px_0px_#E52E2D] lg:hidden">
+              <Image src="/images/hero/mayank-profile.jpg" alt="Mayank Hete" width={400} height={480} className="w-full object-cover object-top grayscale contrast-125" />
+              <div className="absolute inset-0 bg-soviet mix-blend-multiply opacity-30 pointer-events-none" />
+            </div>
             <div className="font-sans text-xl font-bold text-ink leading-relaxed prose prose-lg prose-p:text-ink prose-strong:text-soviet prose-a:text-soviet prose-a:underline max-w-none">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
                 {profile.bio_long}
@@ -36,7 +40,7 @@ export default async function AboutPage() {
             </div>
           </div>
 
-          <div className="relative border-8 border-ink shadow-[16px_16px_0px_0px_#E52E2D] rotate-2 hover:rotate-0 transition-all bg-paper">
+          <div className="hidden lg:block relative border-8 border-ink shadow-[16px_16px_0px_0px_#E52E2D] rotate-2 hover:rotate-0 transition-all bg-paper">
             <div className="relative overflow-hidden halftone">
               <Image
                 src="/images/hero/mayank-profile.jpg"
@@ -57,8 +61,8 @@ export default async function AboutPage() {
       </div>
 
       {/* Contact & Education */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-16">
-        <div className="bg-ink p-8 border-4 border-paper shadow-[8px_8px_0px_0px_#E52E2D]">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-12 mb-16">
+        <div className="bg-ink p-5 border-4 border-paper shadow-[6px_6px_0px_0px_#E52E2D] sm:p-8 sm:shadow-[8px_8px_0px_0px_#E52E2D]">
           <h2 className="font-display text-4xl text-paper uppercase tracking-widest mb-8 border-b-4 border-paper pb-2">Contact</h2>
           <div className="space-y-4 font-mono text-lg font-bold">
             {[
@@ -68,24 +72,24 @@ export default async function AboutPage() {
               { label: 'GitHub', value: profile.github.replace('https://', ''), href: profile.github },
               { label: 'Location', value: profile.location, href: null },
             ].map(({ label, value, href }) => (
-              <div key={label} className="flex gap-4 items-center">
+              <div key={label} className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
                 <span className="text-paper w-24 shrink-0 bg-soviet px-2 py-1 border-2 border-paper text-center">{label}</span>
                 {href ? (
                   <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer"
-                    className="text-paper hover:text-soviet transition-colors underline decoration-2 underline-offset-4">
+                    className="block min-w-0 break-all text-paper underline decoration-2 underline-offset-4 transition-colors hover:text-soviet">
                     {value}
                   </a>
                 ) : (
-                  <span className="text-paper">{value}</span>
+                  <span className="min-w-0 break-words text-paper">{value}</span>
                 )}
               </div>
             ))}
           </div>
         </div>
-        <div className="bg-paper border-4 border-ink p-8 shadow-[8px_8px_0px_0px_#000000]">
+        <div className="bg-paper border-4 border-ink p-5 shadow-[6px_6px_0px_0px_#000000] sm:p-8 sm:shadow-[8px_8px_0px_0px_#000000]">
           <h2 className="font-display text-4xl text-ink uppercase tracking-widest mb-8 border-b-4 border-ink pb-2">Education</h2>
           <div className="border-l-8 border-soviet pl-6">
-            <p className="font-display text-4xl uppercase text-ink leading-none mb-2">{profile.education.degree}</p>
+            <p className="font-display text-3xl uppercase text-ink leading-none mb-2 sm:text-4xl">{profile.education.degree}</p>
             <p className="font-mono text-xl font-bold text-ink bg-soviet text-paper inline-block px-2 mb-2">{profile.education.institution}</p>
             <p className="font-mono text-lg font-bold text-ink mt-2">Expected: {profile.education.expected} · CGPA: {profile.education.cgpa}</p>
           </div>
