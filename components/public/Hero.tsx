@@ -124,11 +124,21 @@ export default function Hero() {
 
                 {/* Name */}
                 <h1
-                  className="font-display text-[clamp(3rem,15vw,5rem)] sm:text-[4rem] md:text-[8rem] lg:text-[10rem] uppercase leading-[0.86] tracking-tighter mb-6 sm:mb-8 animate-fade-up animation-delay-200"
+                  className="font-display text-[clamp(3rem,14vw,4.5rem)] sm:text-[4rem] md:text-[8rem] lg:text-[10rem] uppercase leading-[0.92] tracking-tight sm:tracking-tighter mb-4 sm:mb-8 animate-fade-up animation-delay-200"
                 >
-                  <span className="block text-soviet drop-shadow-[4px_4px_0px_#000000]">MAYANK</span>
-                  <span className="block text-ink drop-shadow-[4px_4px_0px_#E52E2D]">HETE</span>
+                  <span className="block text-soviet drop-shadow-none sm:drop-shadow-[4px_4px_0px_#000000]">MAYANK</span>
+                  <span className="block text-ink drop-shadow-none sm:drop-shadow-[4px_4px_0px_#E52E2D]">HETE</span>
                 </h1>
+
+                <div className="relative mb-6 w-40 border-4 border-ink shadow-[6px_6px_0px_0px_#E52E2D] sm:hidden">
+                  <Image
+                    src="/images/hero/mayank-profile.jpg"
+                    alt="Mayank Hete"
+                    width={520}
+                    height={650}
+                    className="photo-film aspect-[4/5] w-full object-cover object-top grayscale contrast-125"
+                  />
+                </div>
 
                 {/* Tagline */}
                 <div
@@ -189,7 +199,7 @@ export default function Hero() {
             </div>
 
             {/* Right col — 2 of 5 */}
-            <div className="lg:col-span-2 relative w-full max-w-xs sm:max-w-sm lg:max-w-none mx-auto pt-2 lg:pt-14">
+            <div className="hidden lg:col-span-2 lg:relative lg:block lg:w-full lg:max-w-none lg:pt-14">
               {/* Photo */}
               <div className="relative overflow-hidden border-8 border-ink shadow-[16px_16px_0px_0px_#E52E2D] rotate-2 hover:rotate-0 transition-transform duration-300">
                 <div className="halftone relative bg-paper">
